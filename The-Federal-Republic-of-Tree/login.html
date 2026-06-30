@@ -1,0 +1,33 @@
+<h1>🌳 Republic Access Terminal</h1>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword }
+from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCoCabK47rMBV-x9y2b0dCIAXzdqapkZmY",
+  authDomain: "tfrot-1.firebaseapp.com",
+  projectId: "TFROT-1",
+  storageBucket: "tfrot-1.firebasestorage.app",
+  messagingSenderId: "546938605037",
+  appId: "1:546938605037:web:e6730c715f307d4856abe4",
+  measurementId: "G-8V5LJN49LK"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.login = function () {
+  signInWithEmailAndPassword(auth, email.value, password.value)
+    .then(() => {
+      window.location.href = "president.html";
+    })
+    .catch(err => alert("Access Denied"));
+};
+</script>
