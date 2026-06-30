@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>President Dashboard - FRT</title>
+</head>
+
+<body>
+
+<h1>👑 Federal Republic of Tree - President Dashboard</h1>
+
+<h2>📜 Applications</h2>
+<div id="apps"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  updateDoc,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCoCabK47rMBV-x9y2b0dCIAXzdqapkZmY",
+  authDomain: "tfrot-1.firebaseapp.com",
+  projectId: "TFROT-1",
+  storageBucket: "tfrot-1.firebasestorage.app",
+  messagingSenderId: "546938605037",
+  appId: "1:546938605037:web:e6730c715f307d4856abe4",
+  measurementId: "G-8V5LJN49LK"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadApplications() {
+  const querySnapshot = await getDocs(collection(db, "applications"));
+
+  const container = document.getElementById("apps");
+  container.innerHTML = "";
+
+  querySnapshot.forEach((docSnap) => {
+    const data = docSnap.data();
+
+    const div = document.createElement("div");
+    div.style.border = "1px solid black";
+    div.style.margin = "10px";
+    div.style.padding = "10px";
+
+    div.innerHTML = `
+      <h3>${data.name}</h3>
+      <p><b>Reason:</b> ${data.reason}</p>
+      <p><b>Status:</b> ${data.status}</p>
+
+      <button onclick="approve('${docSnap.id}', '${data.name}')">Approve</button>
+      <button onclick="reject('${docSnap.id}')">Reject</button>
+    `;
+
+    container.appendChild(div);
+  });
+}
+
+window.approve = async function(id, name) {
+  // mark application approved
+  await updateDoc(doc(db, "applications", id), {
+    status: "approved"
+  });
+
+  // create citizen record
+  const citizenId = "TREE-" + Math.floor(Math.random() * 99999);
+
+  await addDoc(collection(db, "citizens"), {
+    name: name,
+    id: citizenId,
+    rank: "Citizen",
+    created: Date.now()
+  });
+
+  alert("Approved & Citizen Created: " + citizenId);
+  loadApplications();
+};
+
+window.reject = async function(id) {
+  await updateDoc(doc(db, "applications", id), {
+    status: "rejected"
+  });
+
+  alert("Application rejected");
+  loadApplications();
+};
+
+loadApplications();
+</script>
+
+</body>
+</html>

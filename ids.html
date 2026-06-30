@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Citizen Registry</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+
+<h1>🪪 Citizen Database</h1>
+
+<div id="list"></div>
+
+<script>
+let citizens = JSON.parse(localStorage.getItem("citizens") || "[]");
+
+citizens.forEach(c => {
+
+  let div = document.createElement("div");
+  div.className = "card";
+
+  div.innerHTML = `
+    <h2>${c.name}</h2>
+    <p>ID: ${c.id}</p>
+    <div id="qr-${c.id}"></div>
+    <button onclick="downloadCard('${c.name}','${c.id}')">Download ID</button>
+  `;
+
+  document.getElementById("list").appendChild(div);
+
+  new QRCode(document.getElementById("qr-" + c.id), c.id);
+});
+
+function downloadCard(name, id) {
+  const card = `
+FEDERAL REPUBLIC OF TREE
+------------------------
+Name: ${name}
+ID: ${id}
+Status: Citizen
+  `;
+
+  const blob = new Blob([card], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = id + ".txt";
+  a.click();
+}
+</script>
+
+</body>
+</html>

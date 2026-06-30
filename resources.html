@@ -1,0 +1,52 @@
+<h1>📦 Resource Request System</h1>
+
+<form id="reqForm">
+  Name:<br>
+  <input id="name"><br><br>
+
+  Resource:<br>
+  <input id="resource"><br><br>
+
+  Purpose:<br>
+  <textarea id="purpose"></textarea><br><br>
+
+  <button>Submit Request</button>
+</form>
+
+<div id="requests"></div>
+
+<script>
+document.getElementById("reqForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  let req = {
+    name: name.value,
+    resource: resource.value,
+    purpose: purpose.value
+  };
+
+  let data = JSON.parse(localStorage.getItem("requests") || "[]");
+  data.push(req);
+  localStorage.setItem("requests", JSON.stringify(data));
+
+  location.reload();
+});
+
+let requests = JSON.parse(localStorage.getItem("requests") || "[]");
+
+requests.forEach(r => {
+  let div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = `
+    <h3>${r.name}</h3>
+    <p>${r.resource}</p>
+    <p>${r.purpose}</p>
+    <button onclick="approve()">Approve</button>
+    <button onclick="deny()">Deny</button>
+  `;
+  document.getElementById("requests").appendChild(div);
+});
+
+function approve(){ alert("Approved"); }
+function deny(){ alert("Denied"); }
+</script>

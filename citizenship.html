@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Citizenship - Federal Republic of Tree</title>
+</head>
+
+<body>
+
+<h1>🌳 Citizenship Application</h1>
+
+<input id="name" placeholder="Name"><br><br>
+<textarea id="reason" placeholder="Reason for joining"></textarea><br><br>
+
+<button onclick="submit()">Apply</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getFirestore, collection, addDoc }
+from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCoCabK47rMBV-x9y2b0dCIAXzdqapkZmY",
+  authDomain: "tfrot-1.firebaseapp.com",
+  projectId: "TFROT-1",
+  storageBucket: "tfrot-1.firebasestorage.app",
+  messagingSenderId: "546938605037",
+  appId: "1:546938605037:web:e6730c715f307d4856abe4",
+  measurementId: "G-8V5LJN49LK"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.submit = async function () {
+  const name = document.getElementById("name").value;
+  const reason = document.getElementById("reason").value;
+
+  if (!name || !reason) {
+    alert("Please fill out all fields");
+    return;
+  }
+
+  await addDoc(collection(db, "applications"), {
+    name: name,
+    reason: reason,
+    status: "pending",
+    timestamp: Date.now()
+  });
+
+  alert("Application sent to the Federal Republic of Tree 🌳");
+};
+</script>
+
+</body>
+</html>
